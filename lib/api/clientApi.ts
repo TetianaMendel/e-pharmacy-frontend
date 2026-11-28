@@ -1,5 +1,7 @@
 import { User } from "@/types/user";
+import { Product } from "@/types/product";
 import { nextServer } from "./api";
+ 
 
 export type RegisterRequest = {
   email: string;
@@ -30,5 +32,31 @@ export const login = async (data: LoginRequest) => {
     "/auth/login",
     data
   );
+  return response.data;
+};
+
+export interface ProductsResponse {
+  products: Product[];
+  total: number;
+  page: number;
+  perPage: number;
+  totalPages: number;
+}
+
+export interface ProductsParams {
+  search?: string;
+  category?: string;
+  discount?: number;
+  page?: number;
+}
+
+export const getProducts = async (
+  params: ProductsParams = {}
+) => {
+  const response = await nextServer.get<ProductsResponse>(
+    "/products",
+    { params }
+  );
+
   return response.data;
 };

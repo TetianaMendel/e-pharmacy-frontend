@@ -1,3 +1,4 @@
+import Link from "next/link";
 import styles from "./PromoBanners.module.css";
 
 const banners = [
@@ -6,18 +7,21 @@ const banners = [
         title: "Huge Sale",
         value: "70%",
         linkText: "Shop now",
+        href: "/medicine?discount=70",
     },
     {
         id: 2,
         title: "Secure delivery",
         value: "100%",
         linkText: "Read more",
+        href: "/feature",
     },
     {
         id: 3,
         title: "Off",
         value: "35%",
         linkText: "Shop now",
+        href: "/medicine?discount=35",
     },
 ];
 
@@ -50,12 +54,12 @@ export default function PromoBanners() {
                                     {banner.value}
                                 </p>
 
-                                <button
-                                    type="button"
+                                <Link
+                                    href={banner.href}
                                     className={styles.link}
                                 >
                                     {banner.linkText}
-                                </button>
+                                </Link>
                             </div>
                         </li>
                     ))}
