@@ -2,6 +2,7 @@ import MainBanner from "@/components/MainBanner/MainBanner";
 import PromoBanners from "@/components/PromoBanners/PromoBanners";
 import MedicineStores from "@/components/MedicineStores/MedicineStores";
 import AddPharmacyPromo from "@/components/AddPharmacyPromo/AddPharmacyPromo";
+import Features from "@/components/Features/Features";
 
 export default function HomePage() {
     return (
@@ -10,6 +11,7 @@ export default function HomePage() {
             <PromoBanners />
             <MedicineStores />
             <AddPharmacyPromo />
+            <Features />
         </>
     );
 }
