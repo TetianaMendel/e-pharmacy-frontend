@@ -14,7 +14,7 @@ const banners = [
         title: "Secure delivery",
         value: "100%",
         linkText: "Read more",
-        href: "/feature",
+        href: "/#features",
     },
     {
         id: 3,

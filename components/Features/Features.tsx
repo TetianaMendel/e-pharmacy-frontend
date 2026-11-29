@@ -11,7 +11,7 @@ const features = [
 
 export default function Features() {
     return (
-        <section className={styles.section}>
+        <section id="features" className={styles.section}>
             <div className="container">
                 <h2 className="visually-hidden">
                     Platform features
@@ -19,15 +19,11 @@ export default function Features() {
 
                 <ul className={styles.list}>
                     {features.map((feature) => (
-                        <li
-                            key={feature}
-                            className={styles.item}
-                        >
+                        <li key={feature} className={styles.item}>
                             <FiZap
                                 className={styles.icon}
                                 aria-hidden="true"
                             />
-
                             <span>{feature}</span>
                         </li>
                     ))}
