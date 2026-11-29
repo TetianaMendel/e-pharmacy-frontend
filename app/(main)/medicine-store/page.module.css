@@ -1,0 +1,19 @@
+.section {
+    padding-top: 40px;
+    padding-bottom: 80px;
+}
+
+.title {
+    margin-bottom: 40px;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.14;
+    color: var(--color-black);
+}
+
+@media screen and (min-width: 768px) {
+    .section {
+        padding-top: 64px;
+        padding-bottom: 120px;
+    }
+}

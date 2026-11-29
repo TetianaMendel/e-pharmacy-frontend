@@ -76,3 +76,11 @@ export const getReviews = async () => {
 
     return response.data;
 };
+
+export const getStores = async () => {
+    const response = await nextServer.get<Store[]>(
+        "/stores"
+    );
+
+    return response.data;
+};
