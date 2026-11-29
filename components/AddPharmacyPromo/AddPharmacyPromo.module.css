@@ -1,0 +1,152 @@
+.section {
+    padding-bottom: 40px;
+}
+
+.banner {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+    padding: 20px;
+    border-radius: 32px;
+    background-color: var(--color-green);
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+    padding: 20px 0;
+    min-width: 0;
+}
+
+.text {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.title {
+    max-width: 288px;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 32px;
+    letter-spacing: -0.01em;
+    color: var(--color-light-gray);
+}
+
+.description {
+    max-width: 291px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 18px;
+    color: var(--color-light-gray);
+}
+
+.link {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 154px;
+    height: 44px;
+    border: 1px solid var(--color-light-gray-50);
+    border-radius: 60px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 18px;
+    color: var(--color-light-gray);
+    transition: background-color 250ms ease,
+        color 250ms ease;
+}
+
+.link:hover,
+.link:focus-visible {
+    background-color: var(--color-light-gray);
+    color: var(--color-green);
+}
+
+.link:focus-visible {
+    outline-color: var(--color-light-gray);
+}
+
+.image {
+    width: 100%;
+    aspect-ratio: 295 / 335;
+    background-image: image-set(url("/images/add-pharmacy-promo/promo-mobile.webp") 1x,
+            url("/images/add-pharmacy-promo/promo-mobile@2x.webp") 2x);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+}
+
+/* Tablet */
+
+@media screen and (min-width: 768px) {
+    .section {
+        padding-bottom: 64px;
+    }
+
+    .banner {
+        padding: 40px 48px;
+    }
+
+    .content {
+        padding: 64px 0;
+    }
+
+    .text {
+        gap: 24px;
+    }
+
+    .title {
+        max-width: 608px;
+        font-size: 48px;
+        line-height: 55px;
+    }
+
+    .description {
+        max-width: 488px;
+        font-size: 16px;
+        line-height: 20px;
+    }
+
+    .link {
+        width: 190px;
+    }
+
+    .image {
+        aspect-ratio: 608 / 406;
+        background-image: image-set(url("/images/add-pharmacy-promo/promo-tablet.webp") 1x,
+                url("/images/add-pharmacy-promo/promo-tablet@2x.webp") 2x);
+    }
+}
+
+/* Desktop */
+
+@media screen and (min-width: 1440px) {
+    .section> :global(.container) {
+        padding-left: 96px;
+        padding-right: 96px;
+    }
+
+    .banner {
+        flex-direction: row;
+        align-items: center;
+        padding: 40px 40px 40px 80px;
+    }
+
+    .content {
+        flex: 0 0 501px;
+    }
+
+    .title {
+        max-width: 501px;
+    }
+
+    .image {
+        flex: 0 0 608px;
+        width: 608px;
+        height: 406px;
+    }
+}
