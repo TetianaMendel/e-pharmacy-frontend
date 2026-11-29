@@ -1,5 +1,6 @@
 import { User } from "@/types/user";
 import { Product } from "@/types/product";
+import { Store } from "@/types/store";
 import { nextServer } from "./api";
  
 
@@ -59,4 +60,12 @@ export const getProducts = async (
   );
 
   return response.data;
+};
+
+export const getNearestStores = async () => {
+    const response = await nextServer.get<Store[]>(
+        "/stores/nearest"
+    );
+
+    return response.data;
 };
