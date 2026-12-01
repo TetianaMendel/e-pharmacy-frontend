@@ -1,0 +1,118 @@
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+}
+
+.imageWrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border: 1.15px solid var(--color-green-60);
+    border-radius: 20px;
+    background-color: var(--color-white);
+}
+
+.image {
+    object-fit: contain;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-grow: 1;
+    gap: 14px;
+    padding: 20px;
+    border-radius: 20px;
+    background-color: var(--color-white);
+}
+
+.info {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.description {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.name {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--color-black);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.supplier {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--color-black-60);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.price {
+    flex-shrink: 0;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--color-black);
+    white-space: nowrap;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.cartButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 10px 16px;
+    border-radius: 24px;
+    background-color: var(--color-green);
+    color: var(--color-white);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+    transition: background-color 250ms ease;
+}
+
+.detailsLink {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--color-black);
+    text-decoration: underline;
+    text-decoration-skip-ink: none;
+    transition: color 250ms ease;
+}
+
+@media (hover: hover) {
+    .cartButton:hover {
+        background-color: var(--color-black);
+    }
+
+    .detailsLink:hover {
+        color: var(--color-green);
+    }
+}

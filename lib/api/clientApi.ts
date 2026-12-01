@@ -3,64 +3,73 @@ import { Product } from "@/types/product";
 import { Store } from "@/types/store";
 import type { Review } from "@/types/review";
 import { nextServer } from "./api";
- 
 
 export type RegisterRequest = {
-  email: string;
-  password: string;
-  username: string;
-  phone: string;
+    email: string;
+    password: string;
+    username: string;
+    phone: string;
 };
 
 export type LoginRequest = {
-  email: string;
-  password: string;
+    email: string;
+    password: string;
 };
 
 export type LoginResponse = {
-  message: string;
+    message: string;
 };
 
 export const register = async (data: RegisterRequest) => {
-  const response = await nextServer.post<User>(
-    "/auth/register",
-    data
-  );
-  return response.data;
+    const response = await nextServer.post<User>(
+        "/auth/register",
+        data
+    );
+
+    return response.data;
 };
 
 export const login = async (data: LoginRequest) => {
-  const response = await nextServer.post<LoginResponse>(
-    "/auth/login",
-    data
-  );
-  return response.data;
+    const response = await nextServer.post<LoginResponse>(
+        "/auth/login",
+        data
+    );
+
+    return response.data;
 };
 
 export interface ProductsResponse {
-  products: Product[];
-  total: number;
-  page: number;
-  perPage: number;
-  totalPages: number;
+    products: Product[];
+    total: number;
+    page: number;
+    perPage: number;
+    totalPages: number;
 }
 
 export interface ProductsParams {
-  search?: string;
-  category?: string;
-  discount?: number;
-  page?: number;
+    search?: string;
+    category?: string;
+    discount?: number;
+    page?: number;
 }
 
 export const getProducts = async (
-  params: ProductsParams = {}
+    params: ProductsParams = {}
 ) => {
-  const response = await nextServer.get<ProductsResponse>(
-    "/products",
-    { params }
-  );
+    const response = await nextServer.get<ProductsResponse>(
+        "/products",
+        { params }
+    );
 
-  return response.data;
+    return response.data;
+};
+
+export const getCategories = async () => {
+    const response = await nextServer.get<string[]>(
+        "/products/categories"
+    );
+
+    return response.data;
 };
 
 export const getNearestStores = async () => {
@@ -72,7 +81,9 @@ export const getNearestStores = async () => {
 };
 
 export const getReviews = async () => {
-    const response = await nextServer.get<Review[]>("/reviews");
+    const response = await nextServer.get<Review[]>(
+        "/reviews"
+    );
 
     return response.data;
 };

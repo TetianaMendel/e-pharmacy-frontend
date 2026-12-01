@@ -1,0 +1,124 @@
+.wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin-top: 40px;
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+.pageLink,
+.navigationLink,
+.breakLink,
+.edgeButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border: 1px solid var(--color-black-10);
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--color-black);
+    cursor: pointer;
+    transition:
+        background-color 250ms ease,
+        border-color 250ms ease,
+        color 250ms ease;
+}
+
+.icon {
+    width: 16px;
+    height: 16px;
+}
+
+.active .pageLink {
+    border-color: var(--color-green);
+    background-color: var(--color-green);
+    color: var(--color-white);
+}
+
+.disabled .navigationLink,
+.edgeButton:disabled {
+    border-color: var(--color-black-10);
+    color: var(--color-black-20);
+    cursor: not-allowed;
+}
+
+.disabled .navigationLink {
+    pointer-events: none;
+}
+
+@media (hover: hover) {
+
+    .page:not(.active) .pageLink:hover,
+    .previous:not(.disabled) .navigationLink:hover,
+    .next:not(.disabled) .navigationLink:hover,
+    .breakLink:hover,
+    .edgeButton:not(:disabled):hover {
+        border-color: var(--color-green);
+        color: var(--color-green);
+    }
+}
+
+/* Mobile */
+@media screen and (min-width: 375px) {
+
+    .pageLink,
+    .navigationLink,
+    .breakLink,
+    .edgeButton {
+        width: 32px;
+        height: 32px;
+    }
+}
+
+/* Tablet */
+@media screen and (min-width: 768px) {
+    .wrapper {
+        gap: 8px;
+        margin-top: 60px;
+    }
+
+    .pagination {
+        gap: 8px;
+    }
+
+    .pageLink,
+    .navigationLink,
+    .breakLink,
+    .edgeButton {
+        width: 44px;
+        height: 44px;
+        font-size: 14px;
+    }
+
+    .icon {
+        width: 20px;
+        height: 20px;
+    }
+
+    .previous {
+        margin-right: 16px;
+    }
+
+    .next {
+        margin-left: 16px;
+    }
+}
+
+/* Desktop */
+@media screen and (min-width: 1440px) {
+    .wrapper {
+        margin-top: 80px;
+    }
+}

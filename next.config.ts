@@ -10,6 +10,13 @@ const nextConfig: NextConfig = {
                 pathname: "/vnsmcrgm/image/upload/**",
                 search: "",
             },
+            {
+                protocol: "https",
+                hostname: "i.ibb.co",
+                port: "",
+                pathname: "/**",
+                search: "",
+            },
         ],
     },
 };
