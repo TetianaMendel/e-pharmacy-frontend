@@ -1,0 +1,98 @@
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid var(--color-light-gray);
+    border-radius: 20px;
+    background-color: var(--color-white);
+}
+
+.header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 30px;
+    background-color: var(--color-pale-green);
+    overflow: hidden;
+}
+
+.photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.placeholder {
+    width: 24px;
+    height: 24px;
+    color: var(--color-green);
+}
+
+.authorInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.name {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--color-black);
+    overflow-wrap: anywhere;
+}
+
+.date {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--color-black-60);
+}
+
+.testimonial {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--color-dark-gray);
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+@media screen and (min-width: 768px) {
+    .card {
+        padding: 14px 28px;
+    }
+
+    .author {
+        gap: 20px;
+    }
+
+    .name {
+        font-size: 18px;
+    }
+
+    .testimonial {
+        font-size: 16px;
+    }
+}

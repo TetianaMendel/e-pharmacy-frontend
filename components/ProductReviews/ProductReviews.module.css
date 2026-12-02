@@ -1,0 +1,32 @@
+.reviews {
+    min-width: 0;
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.message {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--color-dark-gray);
+    text-align: center;
+}
+
+.reviews>.message {
+    margin-bottom: 20px;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    min-width: 0;
+}
+
+@media screen and (min-width: 768px) {
+    .message {
+        font-size: 16px;
+    }
+}

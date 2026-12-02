@@ -2,6 +2,7 @@ import { User } from "@/types/user";
 import { Product } from "@/types/product";
 import { Store } from "@/types/store";
 import type { Review } from "@/types/review";
+import type { ProductReview } from "@/types/productReview";
 import { nextServer } from "./api";
 
 export type RegisterRequest = {
@@ -64,6 +65,14 @@ export const getProducts = async (
     return response.data;
 };
 
+export const getProductById = async (id: string) => {
+  const response = await nextServer.get<Product>(
+    `/products/${encodeURIComponent(id)}`
+  );
+
+  return response.data;
+};
+
 export const getCategories = async () => {
     const response = await nextServer.get<string[]>(
         "/products/categories"
@@ -94,4 +103,30 @@ export const getStores = async () => {
     );
 
     return response.data;
+};
+
+export interface ProductReviewsResponse {
+  reviews: ProductReview[];
+  total: number;
+  page: number;
+  perPage: number;
+  totalPages: number;
+  averageRating: number | null;
+}
+
+export interface ProductReviewsParams {
+  page?: number;
+}
+
+
+export const getProductReviews = async (
+  id: string,
+  params: ProductReviewsParams = {}
+) => {
+  const response = await nextServer.get<ProductReviewsResponse>(
+    `/products/${encodeURIComponent(id)}/reviews`,
+    { params }
+  );
+
+  return response.data;
 };

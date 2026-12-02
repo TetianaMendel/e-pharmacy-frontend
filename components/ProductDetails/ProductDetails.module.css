@@ -1,0 +1,21 @@
+.details {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.message {
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--color-dark-gray);
+    text-align: center;
+}
+
+@media screen and (min-width: 1440px) {
+    .details {
+        display: grid;
+        grid-template-columns: 364px minmax(0, 1fr);
+        align-items: start;
+        gap: 20px;
+    }
+}

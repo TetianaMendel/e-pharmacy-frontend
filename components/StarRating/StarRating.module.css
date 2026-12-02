@@ -1,0 +1,50 @@
+.rating {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 6px;
+}
+
+.stars {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.star {
+    position: relative;
+    display: block;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+}
+
+.emptyStar,
+.filledStar {
+    display: block;
+    width: 16px;
+    height: 16px;
+}
+
+.emptyStar {
+    color: var(--color-light-gray);
+}
+
+.filledStar {
+    color: var(--color-yellow);
+}
+
+.starFill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    overflow: hidden;
+}
+
+.value {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.29;
+    color: var(--color-black);
+}

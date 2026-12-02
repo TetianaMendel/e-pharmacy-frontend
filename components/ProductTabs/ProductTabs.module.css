@@ -1,0 +1,63 @@
+.tabs {
+    width: 100%;
+    min-width: 0;
+    padding: 20px;
+    border-radius: 27px;
+    background-color: var(--color-white);
+}
+
+.tabList {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.tabButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 24px;
+    border-radius: 60px;
+    background-color: var(--color-green-10);
+    color: var(--color-green);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.29;
+    transition:
+        background-color 250ms ease,
+        color 250ms ease;
+}
+
+.tabButton.active {
+    background-color: var(--color-green);
+    color: var(--color-white);
+}
+
+.tabContent {
+    min-width: 0;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--color-dark-gray);
+}
+
+@media screen and (min-width: 768px) {
+    .tabs {
+        padding: 32px;
+    }
+
+    .tabList {
+        margin-bottom: 32px;
+    }
+}
+
+@media screen and (min-width: 1440px) {
+    .tabs {
+        padding: 40px;
+    }
+
+    .tabList {
+        margin-bottom: 40px;
+    }
+}
