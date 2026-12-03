@@ -130,3 +130,20 @@ export const getProductReviews = async (
 
   return response.data;
 };
+
+
+export const getUserInfo = async () => {
+  const response = await nextServer.get<User>(
+    "/auth/user-info"
+  );
+
+  return response.data;
+};
+
+export const logout = async () => {
+  const response = await nextServer.post<{ message: string }>(
+    "/auth/logout"
+  );
+
+  return response.data;
+};

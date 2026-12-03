@@ -8,10 +8,18 @@ import styles from "./MobileMenu.module.css";
 
 interface MobileMenuProps {
   onClose: () => void;
+  isAuthenticated: boolean;
+  isInitialized: boolean;
+  isLoggingOut: boolean;
+  onLogout: () => Promise<void>;
 }
 
 export default function MobileMenu({
   onClose,
+  isAuthenticated,
+  isInitialized,
+  isLoggingOut,
+  onLogout,
 }: MobileMenuProps) {
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -62,23 +70,39 @@ export default function MobileMenu({
           />
         </div>
 
-        <div className={styles.authLinks}>
-          <Link
-            href="/register"
-            className={styles.registerLink}
-            onClick={onClose}
-          >
-            Register
-          </Link>
+        {isInitialized && (
+          <div className={styles.authLinks}>
+            {isAuthenticated ? (
+              <button
+                type="button"
+                className={styles.logoutLink}
+                onClick={onLogout}
+                disabled={isLoggingOut}
+                aria-busy={isLoggingOut}
+              >
+                Log out
+              </button>
+            ) : (
+              <>
+                <Link
+                  href="/register"
+                  className={styles.registerLink}
+                  onClick={onClose}
+                >
+                  Register
+                </Link>
 
-          <Link
-            href="/login"
-            className={styles.loginLink}
-            onClick={onClose}
-          >
-            Login
-          </Link>
-        </div>
+                <Link
+                  href="/login"
+                  className={styles.loginLink}
+                  onClick={onClose}
+                >
+                  Login
+                </Link>
+              </>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );

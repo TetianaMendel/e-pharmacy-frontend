@@ -6,7 +6,12 @@ import { useRouter } from "next/navigation";
 import * as Yup from "yup";
 import toast from "react-hot-toast";
 import axios from "axios";
-import { register, login } from "@/lib/api/clientApi";
+import {
+  register,
+  login,
+  getUserInfo,
+} from "@/lib/api/clientApi";
+import { useAuthStore } from "@/lib/store/authStore";
 import styles from "./RegisterForm.module.css";
 
 const registerSchema = Yup.object({
@@ -38,7 +43,10 @@ const registerSchema = Yup.object({
 
 export default function RegisterForm() {
   const router = useRouter();
+  const setUser = useAuthStore((state) => state.setUser);
+
   const [isSubmitting, setIsSubmitting] = useState(false);
+
   const [values, setValues] = useState({
     username: "",
     email: "",
@@ -53,6 +61,7 @@ export default function RegisterForm() {
 
     try {
       const formValues = Object.fromEntries(formData);
+
       const validatedValues = await registerSchema.validate(
         formValues,
         {
@@ -76,9 +85,23 @@ export default function RegisterForm() {
         return;
       }
 
+      try {
+        const user = await getUserInfo();
+
+        setUser(user);
+      } catch {
+        toast.error(
+          "Registration successful, but session verification failed."
+        );
+
+        window.location.replace("/");
+        return;
+      }
+
       toast.success("Registration successful");
 
       router.replace("/");
+      router.refresh();
     } catch (error) {
       if (error instanceof Yup.ValidationError) {
         error.inner.forEach(({ path, message }) => {

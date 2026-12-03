@@ -6,7 +6,8 @@ import { useRouter } from "next/navigation";
 import * as Yup from "yup";
 import toast from "react-hot-toast";
 import axios from "axios";
-import { login } from "@/lib/api/clientApi";
+import { login, getUserInfo } from "@/lib/api/clientApi";
+import { useAuthStore } from "@/lib/store/authStore";
 import styles from "./LoginForm.module.css";
 
 const loginSchema = Yup.object({
@@ -18,8 +19,22 @@ const loginSchema = Yup.object({
     .required("Password is required"),
 });
 
+const getRedirectPath = (next: string | null): string => {
+  if (!next) return "/";
+
+  if (next === "/cart" || next.startsWith("/cart?")) {
+    return next;
+  }
+
+  return "/";
+};
+
 export default function LoginForm() {
   const router = useRouter();
+
+  const setUser = useAuthStore((state) => state.setUser);
+  const clearUser = useAuthStore((state) => state.clearUser);
+
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [values, setValues] = useState({
     email: "",
@@ -33,6 +48,7 @@ export default function LoginForm() {
 
     try {
       const formValues = Object.fromEntries(formData);
+
       const validatedValues = await loginSchema.validate(
         formValues,
         {
@@ -40,11 +56,46 @@ export default function LoginForm() {
         }
       );
 
+      const searchParams = new URLSearchParams(
+        window.location.search
+      );
+
+      const redirectPath = getRedirectPath(
+        searchParams.get("next")
+      );
+
       await login(validatedValues);
+
+      try {
+        const user = await getUserInfo();
+        setUser(user);
+      } catch (error) {
+        if (
+          axios.isAxiosError(error) &&
+          error.response?.status === 401
+        ) {
+          clearUser();
+
+          toast.error(
+            "Session verification failed. Please log in again."
+          );
+
+          return;
+        }
+
+        toast.error(
+          "Login successful, but session verification failed."
+        );
+
+        window.location.replace(redirectPath);
+
+        return;
+      }
 
       toast.success("Login successful");
 
-      router.replace("/");
+      router.replace(redirectPath);
+      router.refresh();
     } catch (error) {
       if (error instanceof Yup.ValidationError) {
         error.inner.forEach(({ path, message }) => {
@@ -76,6 +127,7 @@ export default function LoginForm() {
       className={styles.form}
       action={handleSubmit}
       noValidate
+      aria-busy={isSubmitting}
     >
       <div className={styles.fields}>
         <input

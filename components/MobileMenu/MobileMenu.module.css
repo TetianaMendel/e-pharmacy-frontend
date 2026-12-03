@@ -66,10 +66,36 @@
     color: var(--color-light-gray);
 }
 
+.logoutLink {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 115px;
+    height: 46px;
+    padding: 16px 32px;
+    border: 1px solid var(--color-light-gray-50);
+    border-radius: 60px;
+    background: transparent;
+    color: var(--color-light-gray);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.logoutLink:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
 .closeButton:focus-visible,
 .registerLink:focus-visible,
-.loginLink:focus-visible {
-    outline-color: var(--color-white);
+.loginLink:focus-visible,
+.logoutLink:focus-visible {
+    outline: 2px solid var(--color-white);
+    outline-offset: 3px;
 }
 
 @media screen and (min-width: 768px) {
