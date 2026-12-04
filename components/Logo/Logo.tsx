@@ -8,7 +8,7 @@ interface LogoProps {
 
 export default function Logo({ variant = "dark" }: LogoProps) {
   return (
-    <Link href="/home" className={`${styles.logo} ${styles[variant]}`}>
+    <Link href="/" className={`${styles.logo} ${styles[variant]}`}>
       <Image
         src={
           variant === "light"

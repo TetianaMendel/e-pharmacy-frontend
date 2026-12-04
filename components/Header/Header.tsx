@@ -9,6 +9,8 @@ import toast from "react-hot-toast";
 import Logo from "../Logo/Logo";
 import Navigation from "../Navigation/Navigation";
 import MobileMenu from "../MobileMenu/MobileMenu";
+import UserNav from "../UserNav/UserNav";
+import CartButton from "../CartButton/CartButton";
 
 import { logout } from "@/lib/api/clientApi";
 import { useAuthStore } from "@/lib/store/authStore";
@@ -34,7 +36,7 @@ export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
-  const isHomePage = pathname === "/home" || pathname === "/";
+  const isHomePage = pathname === "/";
 
   const openMenu = () => setIsMenuOpen(true);
   const closeMenu = () => setIsMenuOpen(false);
@@ -74,50 +76,61 @@ export default function Header() {
 
         <Navigation variant="header" />
 
-        {isInitialized && (
-          <div className={styles.authLinks}>
-            {isAuthenticated ? (
-              <button
-                type="button"
-                className={styles.logoutButton}
-                onClick={handleLogout}
-                disabled={isLoggingOut}
-                aria-busy={isLoggingOut}
-              >
-                Log out
-              </button>
-            ) : (
-              <>
-                <Link
-                  href="/register"
-                  className={styles.registerLink}
-                >
-                  Register
-                </Link>
+        <div className={styles.headerActions}>
+          {isInitialized && (
+            <>
+              {isAuthenticated ? (
+                <>
+                  <div className={styles.userActions}>
+                    <CartButton />
+                    <UserNav />
+                  </div>
 
-                <Link
-                  href="/login"
-                  className={styles.loginLink}
-                >
-                  Login
-                </Link>
-              </>
-            )}
-          </div>
-        )}
+                  <div className={styles.authLinks}>
+                    <button
+                      type="button"
+                      className={styles.logoutButton}
+                      onClick={handleLogout}
+                      disabled={isLoggingOut}
+                      aria-busy={isLoggingOut}
+                    >
+                      Log out
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <div className={styles.authLinks}>
+                  <Link
+                    href="/register"
+                    className={styles.registerLink}
+                  >
+                    Register
+                  </Link>
 
-        <button
-          type="button"
-          className={styles.menuButton}
-          onClick={openMenu}
-          aria-label="Open navigation menu"
-          aria-expanded={isMenuOpen}
-        >
-          <FiAlignJustify
-            className={styles.menuIcon}
-            aria-hidden="true"
-          />
-        </button>
+                  <Link
+                    href="/login"
+                    className={styles.loginLink}
+                  >
+                    Login
+                  </Link>
+                </div>
+              )}
+            </>
+          )}
+
+          <button
+            type="button"
+            className={styles.menuButton}
+            onClick={openMenu}
+            aria-label="Open navigation menu"
+            aria-expanded={isMenuOpen}
+          >
+            <FiAlignJustify
+              className={styles.menuIcon}
+              aria-hidden="true"
+            />
+          </button>
+        </div>
       </div>
 
       {isMenuOpen && (

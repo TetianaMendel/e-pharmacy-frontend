@@ -13,6 +13,19 @@
     justify-content: space-between;
 }
 
+.headerActions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.userActions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
 .menuButton {
     display: flex;
     align-items: center;
@@ -84,6 +97,10 @@
     .header {
         padding: 28px 0;
     }
+
+    .headerActions {
+        gap: 16px;
+    }
 }
 
 /* Desktop */
@@ -99,6 +116,11 @@
         justify-self: start;
     }
 
+    .headerActions {
+        justify-self: end;
+        gap: 16px;
+    }
+
     .menuButton {
         display: none;
     }
@@ -106,7 +128,6 @@
     .authLinks {
         display: flex;
         align-items: center;
-        justify-self: end;
         gap: 14px;
     }
 

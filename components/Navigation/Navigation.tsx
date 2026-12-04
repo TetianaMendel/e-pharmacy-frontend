@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import styles from "./Navigation.module.css";
 
 const navigationLinks = [
-  { href: "/home", label: "Home" },
+  { href: "/", label: "Home" },
   { href: "/medicine-store", label: "Medicine store" },
   { href: "/medicine", label: "Medicine" },
 ];
@@ -33,7 +33,7 @@ export default function Navigation({
       <ul className={styles.list}>
         {navigationLinks.map(({ href, label }) => {
           const isActive =
-             pathname === href || (href === "/home" && pathname === "/");
+             pathname === href;
 
           return (
             <li key={href} className={styles.item}>
