@@ -14,6 +14,12 @@ import {
 import { useAuthStore } from "@/lib/store/authStore";
 import styles from "./RegisterForm.module.css";
 
+interface RegisterFormProps {
+  variant?: "page" | "modal";
+  onSuccess?: () => void;
+  onSwitchMode?: () => void;
+}
+
 const registerSchema = Yup.object({
   username: Yup.string()
     .trim()
@@ -41,8 +47,13 @@ const registerSchema = Yup.object({
     ),
 });
 
-export default function RegisterForm() {
+export default function RegisterForm({
+  variant = "page",
+  onSuccess,
+  onSwitchMode,
+}: RegisterFormProps) {
   const router = useRouter();
+
   const setUser = useAuthStore((state) => state.setUser);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -53,6 +64,8 @@ export default function RegisterForm() {
     phone: "",
     password: "",
   });
+
+  const isModal = variant === "modal";
 
   const handleSubmit = async (formData: FormData) => {
     if (isSubmitting) return;
@@ -81,7 +94,12 @@ export default function RegisterForm() {
           "Registration successful, but automatic login failed. Please log in."
         );
 
-        router.replace("/login");
+        if (isModal) {
+          onSwitchMode?.();
+        } else {
+          router.replace("/login");
+        }
+
         return;
       }
 
@@ -94,11 +112,22 @@ export default function RegisterForm() {
           "Registration successful, but session verification failed."
         );
 
-        window.location.replace("/");
+        if (isModal) {
+          window.location.reload();
+        } else {
+          window.location.replace("/");
+        }
+
         return;
       }
 
       toast.success("Registration successful");
+
+      if (isModal) {
+        onSuccess?.();
+        router.refresh();
+        return;
+      }
 
       router.replace("/");
       router.refresh();
@@ -130,9 +159,12 @@ export default function RegisterForm() {
 
   return (
     <form
-      className={styles.form}
+      className={`${styles.form} ${
+        isModal ? styles.modalForm : ""
+      }`}
       action={handleSubmit}
       noValidate
+      aria-busy={isSubmitting}
     >
       <div className={styles.fields}>
         <input
@@ -206,12 +238,23 @@ export default function RegisterForm() {
           type="submit"
           disabled={isSubmitting}
         >
-          Register
+          {isModal ? "Sign Up" : "Register"}
         </button>
 
-        <Link href="/login" className={styles.link}>
-          Already have an account?
-        </Link>
+        {isModal ? (
+          <button
+            className={styles.link}
+            type="button"
+            onClick={onSwitchMode}
+            disabled={isSubmitting}
+          >
+            Already have an account?
+          </button>
+        ) : (
+          <Link href="/login" className={styles.link}>
+            Already have an account?
+          </Link>
+        )}
       </div>
     </form>
   );

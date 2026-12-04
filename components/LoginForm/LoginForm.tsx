@@ -10,6 +10,12 @@ import { login, getUserInfo } from "@/lib/api/clientApi";
 import { useAuthStore } from "@/lib/store/authStore";
 import styles from "./LoginForm.module.css";
 
+interface LoginFormProps {
+  variant?: "page" | "modal";
+  onSuccess?: () => void;
+  onSwitchMode?: () => void;
+}
+
 const loginSchema = Yup.object({
   email: Yup.string()
     .required("Email is required")
@@ -29,17 +35,24 @@ const getRedirectPath = (next: string | null): string => {
   return "/";
 };
 
-export default function LoginForm() {
+export default function LoginForm({
+  variant = "page",
+  onSuccess,
+  onSwitchMode,
+}: LoginFormProps) {
   const router = useRouter();
 
   const setUser = useAuthStore((state) => state.setUser);
   const clearUser = useAuthStore((state) => state.clearUser);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
+
   const [values, setValues] = useState({
     email: "",
     password: "",
   });
+
+  const isModal = variant === "modal";
 
   const handleSubmit = async (formData: FormData) => {
     if (isSubmitting) return;
@@ -87,12 +100,22 @@ export default function LoginForm() {
           "Login successful, but session verification failed."
         );
 
-        window.location.replace(redirectPath);
+        if (isModal) {
+          window.location.reload();
+        } else {
+          window.location.replace(redirectPath);
+        }
 
         return;
       }
 
       toast.success("Login successful");
+
+      if (isModal) {
+        onSuccess?.();
+        router.refresh();
+        return;
+      }
 
       router.replace(redirectPath);
       router.refresh();
@@ -124,7 +147,9 @@ export default function LoginForm() {
 
   return (
     <form
-      className={styles.form}
+      className={`${styles.form} ${
+        isModal ? styles.modalForm : ""
+      }`}
       action={handleSubmit}
       noValidate
       aria-busy={isSubmitting}
@@ -172,9 +197,20 @@ export default function LoginForm() {
           Log in
         </button>
 
-        <Link href="/register" className={styles.link}>
-          Don&apos;t have an account?
-        </Link>
+        {isModal ? (
+          <button
+            className={styles.link}
+            type="button"
+            onClick={onSwitchMode}
+            disabled={isSubmitting}
+          >
+            Don&apos;t have an account?
+          </button>
+        ) : (
+          <Link href="/register" className={styles.link}>
+            Don&apos;t have an account?
+          </Link>
+        )}
       </div>
     </form>
   );

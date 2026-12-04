@@ -64,6 +64,24 @@
     color: var(--color-black-40);
 }
 
+/* Modal */
+
+.modalForm {
+    max-width: 280px;
+    gap: 25px;
+}
+
+.modalForm .fields {
+    gap: 10px;
+}
+
+.modalForm .link {
+    padding: 0;
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+}
+
 /* Tablet */
 
 @media screen and (min-width: 768px) {
@@ -73,6 +91,15 @@
     }
 
     .fields {
+        gap: 14px;
+    }
+
+    .modalForm {
+        max-width: 323px;
+        gap: 25px;
+    }
+
+    .modalForm .fields {
         gap: 14px;
     }
 }
