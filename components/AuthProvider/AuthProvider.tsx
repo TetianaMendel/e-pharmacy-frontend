@@ -4,6 +4,7 @@ import { useEffect, type ReactNode } from "react";
 import { isAxiosError } from "axios";
 import { getUserInfo } from "@/lib/api/clientApi";
 import { useAuthStore } from "@/lib/store/authStore";
+import CartProvider from "@/components/CartProvider/CartProvider";
 
 interface AuthProviderProps {
   children: ReactNode;
@@ -59,5 +60,5 @@ export default function AuthProvider({
     };
   }, [setUser, clearUser, setLoading, setInitialized]);
 
-  return <>{children}</>;
+  return <CartProvider>{children}</CartProvider>;
 }

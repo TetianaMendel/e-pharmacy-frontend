@@ -1,0 +1,260 @@
+.list {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+}
+
+.item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--color-black-10);
+}
+
+.item:first-child {
+    padding-top: 0;
+}
+
+.item:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+/* Product image */
+
+.imageWrapper {
+    position: relative;
+    flex-shrink: 0;
+    width: 120px;
+    height: 120px;
+    overflow: hidden;
+    border: 1.15px solid var(--color-light-gray);
+    border-radius: 27px;
+    background-color: var(--color-white);
+}
+
+.image {
+    padding: 14px 18px;
+    object-fit: contain;
+}
+
+/* Product content */
+
+.content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    flex: 1;
+    min-width: 0;
+    gap: 12px;
+}
+
+.info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.name {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--color-black);
+    overflow-wrap: anywhere;
+}
+
+.supplier {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--color-dark-gray);
+    overflow-wrap: anywhere;
+}
+
+/* Product price */
+
+.priceWrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.price {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.29;
+    color: var(--color-black);
+    overflow-wrap: anywhere;
+}
+
+.unitPrice {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.33;
+    color: var(--color-dark-gray);
+    overflow-wrap: anywhere;
+}
+
+/* Product actions */
+
+.actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Quantity */
+
+.quantity {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    gap: 8px;
+    min-width: 92px;
+    height: 32px;
+    padding: 0 12px;
+    border: 1px solid var(--color-black-10);
+    border-radius: 60px;
+}
+
+.quantityButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    border: none;
+    background-color: transparent;
+    color: var(--color-green);
+    cursor: pointer;
+}
+
+.quantityButton svg {
+    width: 100%;
+    height: 100%;
+}
+
+.quantityValue {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.29;
+    color: var(--color-black);
+}
+
+/* Remove button */
+
+.removeButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-height: 32px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 40px;
+    background-color: var(--color-red-10);
+    color: var(--color-red);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.33;
+    letter-spacing: -0.05em;
+    cursor: pointer;
+}
+
+.quantityButton:disabled,
+.removeButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.unavailable {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.43;
+    color: var(--color-red);
+}
+
+
+@media screen and (min-width: 768px) {
+    .item {
+        gap: 20px;
+    }
+
+    .imageWrapper {
+        width: 122px;
+        height: 133px;
+    }
+
+    .content {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-rows: auto 1fr;
+        align-self: stretch;
+        column-gap: 12px;
+        row-gap: 20px;
+    }
+
+    .info {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .name {
+        font-size: 18px;
+    }
+
+    .supplier {
+        font-size: 14px;
+        line-height: 1.29;
+    }
+
+    .priceWrapper {
+        grid-column: 2;
+        grid-row: 1;
+        text-align: right;
+    }
+
+    .actions {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        align-self: end;
+        justify-content: space-between;
+    }
+
+    .quantity {
+        min-width: 108px;
+        height: 44px;
+        padding: 0 18px;
+    }
+
+    .quantityButton {
+        width: 20px;
+        height: 20px;
+    }
+
+    .quantityValue {
+        font-size: 16px;
+        line-height: 1.25;
+    }
+
+    .removeButton {
+        min-width: 89px;
+        min-height: 33px;
+        font-size: 14px;
+        line-height: normal;
+    }
+}
+
+
+@media screen and (min-width: 1440px) {
+    .list {
+        padding-top: 40px;
+    }
+}

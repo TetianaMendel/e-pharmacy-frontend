@@ -1,0 +1,58 @@
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.status {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 40px 0;
+}
+
+.message {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    text-align: center;
+    color: var(--color-black);
+}
+
+.actionButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 60px;
+    background-color: var(--color-green);
+    color: var(--color-white);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.43;
+    cursor: pointer;
+}
+
+.actionButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media screen and (min-width: 768px) {
+    .content {
+        gap: 40px;
+    }
+}
+
+@media screen and (min-width: 1440px) {
+    .content {
+        display: grid;
+        grid-template-columns: 628px 460px;
+        column-gap: 96px;
+        align-items: start;
+    }
+}

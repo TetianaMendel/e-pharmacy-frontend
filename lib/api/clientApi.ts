@@ -3,6 +3,7 @@ import { Product } from "@/types/product";
 import { Store } from "@/types/store";
 import type { Review } from "@/types/review";
 import type { ProductReview } from "@/types/productReview";
+import type { CartItem, Order, PaymentMethod } from "@/types/cart";
 import { nextServer } from "./api";
 
 export type RegisterRequest = {
@@ -146,4 +147,59 @@ export const logout = async () => {
   );
 
   return response.data;
+};
+
+export interface CartResponse {
+  items: CartItem[];
+  total: number;
+}
+
+export interface UpdateCartRequest {
+  productId: string;
+  quantity: number;
+}
+
+export interface UpdateCartResponse {
+  message: string;
+}
+
+export interface CheckoutRequest {
+  name: string;
+  email: string;
+  phone: string;
+  address: string;
+  paymentMethod: PaymentMethod;
+}
+
+export interface CheckoutResponse {
+  message: string;
+  order: Order;
+}
+
+export const getCart = async (): Promise<CartResponse> => {
+  const { data } = await nextServer.get<CartResponse>("/cart");
+
+  return data;
+};
+
+export const updateCart = async (
+  body: UpdateCartRequest
+): Promise<UpdateCartResponse> => {
+  const { data } = await nextServer.put<UpdateCartResponse>(
+    "/cart/update",
+    body
+  );
+
+  return data;
+};
+
+export const checkout = async (
+  body: CheckoutRequest
+): Promise<CheckoutResponse> => {
+  const { data } = await nextServer.post<CheckoutResponse>(
+    "/cart/checkout",
+    body
+  );
+
+  return data;
 };

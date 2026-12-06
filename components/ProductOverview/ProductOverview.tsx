@@ -3,8 +3,11 @@
 import { useState } from "react";
 import Image from "next/image";
 import { FiPlus, FiMinus } from "react-icons/fi";
+import { isAxiosError } from "axios";
+import toast from "react-hot-toast";
 import type { Product } from "@/types/product";
 import { useAuthStore } from "@/lib/store/authStore";
+import { useCartStore } from "@/lib/store/cartStore";
 import StarRating from "@/components/StarRating/StarRating";
 import AuthModal from "@/components/AuthModal/AuthModal";
 import styles from "./ProductOverview.module.css";
@@ -25,13 +28,35 @@ export default function ProductOverview({
     product.photo || FALLBACK_IMAGE
   );
 
-  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  const [isAuthModalOpen, setIsAuthModalOpen] =
+    useState(false);
 
   const isAuthenticated = useAuthStore(
     (state) => state.isAuthenticated
   );
-
   const isInitialized = useAuthStore(
+    (state) => state.isInitialized
+  );
+  const clearUser = useAuthStore(
+    (state) => state.clearUser
+  );
+
+  const addToCart = useCartStore(
+    (state) => state.addToCart
+  );
+  const fetchCart = useCartStore(
+    (state) => state.fetchCart
+  );
+  const clearCart = useCartStore(
+    (state) => state.clearCart
+  );
+  const isCartLoading = useCartStore(
+    (state) => state.isLoading
+  );
+  const isCartUpdating = useCartStore(
+    (state) => state.isUpdating
+  );
+  const isCartInitialized = useCartStore(
     (state) => state.isInitialized
   );
 
@@ -60,7 +85,7 @@ export default function ProductOverview({
     setQuantity((prev) => Math.max(prev - 1, 1));
   };
 
-  const handleAddToCart = () => {
+  const handleAddToCart = async () => {
     if (!isInitialized || stock === 0 || quantity < 1) {
       return;
     }
@@ -70,7 +95,75 @@ export default function ProductOverview({
       return;
     }
 
-    // Cart API integration will be implemented in the next stage.
+    const currentCart = useCartStore.getState();
+
+    if (currentCart.isLoading || currentCart.isUpdating) {
+      return;
+    }
+
+    const currentUser = useAuthStore.getState().user;
+
+    try {
+      if (!isCartInitialized) {
+        await fetchCart();
+      }
+
+      const auth = useAuthStore.getState();
+      const cart = useCartStore.getState();
+
+      if (
+        !auth.isAuthenticated ||
+        auth.user !== currentUser ||
+        !cart.isInitialized ||
+        cart.isLoading ||
+        cart.isUpdating
+      ) {
+        return;
+      }
+
+      const existingItem = cart.items.find(
+        (item) => item.product?._id === product._id
+      );
+
+      const currentQuantity = existingItem?.quantity ?? 0;
+
+      if (currentQuantity + quantity > stock) {
+        toast.error("Not enough stock");
+        return;
+      }
+
+      await addToCart(product._id, quantity);
+
+      if (useAuthStore.getState().user === currentUser) {
+        toast.success("Product added to cart");
+      }
+    } catch (error) {
+      if (useAuthStore.getState().user !== currentUser) {
+        return;
+      }
+
+      if (
+        isAxiosError(error) &&
+        error.response?.status === 401
+      ) {
+        clearUser();
+        clearCart();
+        setIsAuthModalOpen(true);
+        return;
+      }
+
+      const message = isAxiosError(error)
+        ? error.response?.data?.message
+        : error instanceof Error
+          ? error.message
+          : undefined;
+
+      toast.error(
+        typeof message === "string"
+          ? message
+          : "Failed to add product to cart"
+      );
+    }
   };
 
   const closeAuthModal = () => {
@@ -85,9 +178,7 @@ export default function ProductOverview({
             src={imageSrc}
             alt={product.name}
             fill
-            sizes="(min-width: 768px) 364px,
-                   (min-width: 375px) 335px,
-                   calc(100vw - 40px)"
+            sizes="(min-width: 768px) 364px, (min-width: 375px) 335px, calc(100vw - 40px)"
             className={styles.image}
             onError={handleImageError}
           />
@@ -123,7 +214,10 @@ export default function ProductOverview({
                 className={styles.quantityButton}
                 aria-label="Increase quantity"
                 onClick={handleIncrease}
-                disabled={quantity >= stock}
+                disabled={
+                  quantity >= stock ||
+                  isCartUpdating
+                }
               >
                 <FiPlus />
               </button>
@@ -140,7 +234,10 @@ export default function ProductOverview({
                 className={styles.quantityButton}
                 aria-label="Decrease quantity"
                 onClick={handleDecrease}
-                disabled={quantity <= 1}
+                disabled={
+                  quantity <= 1 ||
+                  isCartUpdating
+                }
               >
                 <FiMinus />
               </button>
@@ -150,7 +247,12 @@ export default function ProductOverview({
               type="button"
               className={styles.cartButton}
               onClick={handleAddToCart}
-              disabled={!isInitialized || stock === 0}
+              disabled={
+                !isInitialized ||
+                stock === 0 ||
+                (isAuthenticated &&
+                  (isCartLoading || isCartUpdating))
+              }
             >
               Add to cart
             </button>
