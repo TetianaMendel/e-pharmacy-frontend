@@ -1,0 +1,122 @@
+.section {
+    padding-top: 40px;
+    padding-bottom: 80px;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 24px 20px;
+    border-radius: 20px;
+    background-color: var(--color-white);
+}
+
+.title {
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.14;
+    letter-spacing: -0.02em;
+    color: var(--color-black);
+}
+
+.description {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.43;
+    color: var(--color-dark-gray);
+}
+
+.subtitle {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-black);
+}
+
+.steps {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-left: 20px;
+    list-style-type: decimal;
+    font-size: 14px;
+    line-height: 1.43;
+    color: var(--color-black);
+}
+
+.steps li::marker {
+    font-weight: 600;
+    color: var(--color-green);
+}
+
+.link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 12px 32px;
+    border-radius: 60px;
+    background-color: var(--color-green);
+    color: var(--color-white);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.43;
+    transition: opacity 250ms ease;
+}
+
+@media (hover: hover) {
+    .link:hover {
+        opacity: 0.8;
+    }
+}
+
+/* Tablet */
+
+@media screen and (min-width: 768px) {
+    .section {
+        padding-top: 64px;
+        padding-bottom: 120px;
+    }
+
+    .content {
+        gap: 24px;
+        padding: 40px;
+        border-radius: 27px;
+    }
+
+    .title {
+        font-size: 40px;
+        line-height: 1.2;
+    }
+
+    .description {
+        font-size: 16px;
+        line-height: 1.5;
+    }
+
+    .subtitle {
+        font-size: 24px;
+        line-height: 1.33;
+    }
+
+    .steps {
+        font-size: 16px;
+        line-height: 1.5;
+    }
+}
+
+/* Desktop */
+
+@media screen and (min-width: 1440px) {
+    .section {
+        padding-top: 72px;
+    }
+
+    .content {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 48px;
+    }
+}
