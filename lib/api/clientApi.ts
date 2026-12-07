@@ -90,6 +90,16 @@ export const getNearestStores = async () => {
     return response.data;
 };
 
+export const getStoreById = async (
+    id: string,
+): Promise<Store> => {
+    const { data } = await nextServer.get<Store>(
+        `/stores/${encodeURIComponent(id)}`,
+    );
+
+    return data;
+};
+
 export const getReviews = async () => {
     const response = await nextServer.get<Review[]>(
         "/reviews"
@@ -203,3 +213,4 @@ export const checkout = async (
 
   return data;
 };
+

@@ -1,0 +1,302 @@
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 20px;
+    background-color: var(--color-white);
+    border-radius: 20px;
+}
+
+.info {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+
+.header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.name {
+    min-width: 0;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--color-black);
+    overflow-wrap: anywhere;
+}
+
+.status {
+    flex-shrink: 0;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.17;
+}
+
+.open {
+    color: var(--color-green);
+    background-color: var(--color-green-10);
+}
+
+.closed {
+    color: var(--color-red);
+    background-color: var(--color-red-10);
+}
+
+.rating {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.29;
+    color: var(--color-black);
+}
+
+.starIcon {
+    width: 16px;
+    height: 16px;
+    color: var(--color-yellow);
+}
+
+.contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-style: normal;
+}
+
+.contact {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 14px;
+    line-height: 1.43;
+    color: var(--color-dark-gray);
+    overflow-wrap: anywhere;
+}
+
+.contactIcon {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    color: var(--color-green);
+}
+
+.contact a {
+    transition: color 250ms ease;
+}
+
+.contact a:hover {
+    color: var(--color-green);
+}
+
+.schedule {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+    padding-top: 24px;
+    padding-bottom: 24px;
+    border-top: 1px solid var(--color-black-10);
+    border-bottom: 1px solid var(--color-black-10);
+}
+
+.scheduleHeader {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.subtitle {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.33;
+    color: var(--color-black);
+}
+
+.days {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.day {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 14px;
+    line-height: 1.43;
+}
+
+.dayName {
+    font-weight: 500;
+    color: var(--color-black);
+}
+
+.dayHours {
+    color: var(--color-dark-gray);
+    text-align: right;
+}
+
+.link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    min-height: 44px;
+    max-width: 100%;
+    padding: 12px 24px;
+    border-radius: 60px;
+    background-color: var(--color-green);
+    color: var(--color-white);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.43;
+    text-align: center;
+    transition: opacity 250ms ease;
+}
+
+.link:hover {
+    opacity: 0.8;
+}
+
+.state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    min-height: 240px;
+    padding: 24px 20px;
+    background-color: var(--color-white);
+    border-radius: 20px;
+    text-align: center;
+}
+
+.state .link {
+    align-self: center;
+}
+
+.message {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--color-dark-gray);
+}
+
+@media screen and (min-width: 768px) {
+    .card {
+        gap: 32px;
+        padding: 40px;
+        border-radius: 27px;
+    }
+
+    .info {
+        gap: 20px;
+    }
+
+    .name {
+        font-size: 28px;
+        line-height: 1.14;
+    }
+
+    .status {
+        padding: 8px 16px;
+        font-size: 14px;
+        line-height: 1.43;
+    }
+
+    .rating {
+        font-size: 16px;
+        line-height: 1.5;
+    }
+
+    .contacts {
+        gap: 16px;
+    }
+
+    .contact {
+        font-size: 16px;
+        line-height: 1.5;
+    }
+
+    .schedule {
+        gap: 24px;
+        padding-top: 32px;
+        padding-bottom: 32px;
+    }
+
+    .subtitle {
+        font-size: 24px;
+        line-height: 1.33;
+    }
+
+    .days {
+        gap: 16px;
+    }
+
+    .day {
+        font-size: 16px;
+        line-height: 1.5;
+    }
+
+    .link {
+        padding-right: 32px;
+        padding-left: 32px;
+    }
+
+    .state {
+        min-height: 320px;
+        padding: 40px;
+        border-radius: 27px;
+    }
+
+    .message {
+        font-size: 18px;
+        line-height: 1.5;
+    }
+}
+
+@media screen and (min-width: 1440px) {
+    .card {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: start;
+        gap: 40px 64px;
+        padding: 48px;
+    }
+
+    .name {
+        font-size: 32px;
+        line-height: 1.25;
+    }
+
+    .schedule {
+        padding-top: 0;
+        padding-right: 0;
+        padding-bottom: 0;
+        padding-left: 40px;
+        border-top: none;
+        border-bottom: none;
+        border-left: 1px solid var(--color-black-10);
+    }
+
+    .link {
+        grid-column: 1 / -1;
+        justify-self: start;
+    }
+
+    .state {
+        min-height: 360px;
+        padding: 48px;
+    }
+}

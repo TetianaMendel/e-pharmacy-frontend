@@ -1,0 +1,35 @@
+.section {
+    padding-top: 40px;
+    padding-bottom: 80px;
+}
+
+.title {
+    margin-bottom: 40px;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.14;
+    letter-spacing: -0.02em;
+    color: var(--color-black);
+}
+
+/* Tablet */
+
+@media screen and (min-width: 768px) {
+    .section {
+        padding-top: 64px;
+        padding-bottom: 120px;
+    }
+
+    .title {
+        font-size: 40px;
+        line-height: 1.2;
+    }
+}
+
+/* Desktop */
+
+@media screen and (min-width: 1440px) {
+    .section {
+        padding-top: 72px;
+    }
+}
