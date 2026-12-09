@@ -124,9 +124,12 @@ export default function MedicineList({
   return (
     <>
       <ul className={styles.list}>
-        {products.map((product) => (
+        {products.map((product, index) => (
           <li key={product._id} className={styles.item}>
-            <ProductCard product={product} />
+            <ProductCard
+              product={product}
+              isLcp={index === 0}
+            />
           </li>
         ))}
       </ul>

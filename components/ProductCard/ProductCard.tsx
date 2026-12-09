@@ -13,6 +13,7 @@ import styles from "./ProductCard.module.css";
 
 interface ProductCardProps {
   product: Product;
+  isLcp?: boolean;
 }
 
 const FALLBACK_IMAGE =
@@ -20,6 +21,7 @@ const FALLBACK_IMAGE =
 
 export default function ProductCard({
   product,
+  isLcp = false,
 }: ProductCardProps) {
   const [imageSrc, setImageSrc] = useState(
     product.photo || FALLBACK_IMAGE
@@ -160,6 +162,7 @@ export default function ProductCard({
             alt={product.name}
             fill
             sizes="(min-width: 1440px) 280px, (min-width: 768px) 224px, (min-width: 375px) 335px, calc(100vw - 40px)"
+            loading={isLcp ? "eager" : "lazy"}
             className={styles.image}
             onError={handleImageError}
           />
