@@ -11,6 +11,7 @@ import { useCartStore } from "@/lib/store/cartStore";
 
 import CartItems from "../CartItem/CartItems";
 import CheckoutForm from "../CheckoutForm/CheckoutForm";
+import Loader from "@/components/Loader/Loader";
 
 import styles from "./CartContent.module.css";
 
@@ -85,19 +86,11 @@ export default function CartContent() {
   };
 
   if (!isAuthInitialized || !isAuthenticated) {
-    return (
-      <p className={styles.message} role="status">
-        Loading...
-      </p>
-    );
+    return <Loader />;
   }
 
   if (isLoading && !isCartInitialized) {
-    return (
-      <p className={styles.message} role="status">
-        Loading cart...
-      </p>
-    );
+    return <Loader message="Loading cart..." />;
   }
 
   if (!isCartInitialized) {

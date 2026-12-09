@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { getNearestStores } from "@/lib/api/clientApi";
 import { Store } from "@/types/store";
 import StoreCard from "@/components/StoreCard/StoreCard";
+import Loader from "@/components/Loader/Loader";
 import styles from "./MedicineStores.module.css";
 
 export default function MedicineStores() {
@@ -55,7 +56,7 @@ export default function MedicineStores() {
                 </div>
 
                 {isLoading ? (
-                    <p className={styles.message}>Loading...</p>
+                    <Loader />
                 ) : error ? (
                     <p className={styles.message}>{error}</p>
                 ) : stores.length === 0 ? (

@@ -5,6 +5,7 @@ import Image from "next/image";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { getReviews } from "@/lib/api/clientApi";
 import { Review } from "@/types/review";
+import Loader from "@/components/Loader/Loader";
 import styles from "./Reviews.module.css";
 
 export default function Reviews() {
@@ -106,9 +107,7 @@ export default function Reviews() {
                 </div>
 
                 {isLoading && (
-                    <p className={styles.message} role="status">
-                        Loading reviews...
-                    </p>
+                    <Loader message="Loading reviews..." />
                 )}
 
                 {error && (

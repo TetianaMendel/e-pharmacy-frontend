@@ -7,6 +7,7 @@ import { FiMapPin, FiPhone, FiClock } from "react-icons/fi";
 import { FaStar } from "react-icons/fa";
 import { getStoreById } from "@/lib/api/clientApi";
 import type { Store, WorkingDay, WorkingHours } from "@/types/store";
+import Loader from "@/components/Loader/Loader";
 import styles from "./ShopDetails.module.css";
 
 interface ShopDetailsProps {
@@ -105,10 +106,8 @@ export default function ShopDetails({
 
     if (isLoading) {
         return (
-            <div className={styles.state} role="status">
-                <p className={styles.message}>
-                    Loading store details...
-                </p>
+            <div className={styles.state}>
+                <Loader message="Loading store details..." />
             </div>
         );
     }

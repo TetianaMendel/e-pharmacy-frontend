@@ -10,6 +10,7 @@ import { getProducts } from "@/lib/api/clientApi";
 import type { Product } from "@/types/product";
 import ProductCard from "@/components/ProductCard/ProductCard";
 import Pagination from "@/components/Pagination/Pagination";
+import Loader from "@/components/Loader/Loader";
 import styles from "./MedicineList.module.css";
 
 interface MedicineListProps {
@@ -98,11 +99,7 @@ export default function MedicineList({
   };
 
   if (isLoading) {
-    return (
-      <p className={styles.message} role="status">
-        Loading...
-      </p>
-    );
+    return <Loader />;
   }
 
   if (error) {

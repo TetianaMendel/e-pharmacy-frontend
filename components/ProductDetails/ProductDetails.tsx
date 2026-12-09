@@ -10,6 +10,7 @@ import type { ProductReviewsResponse } from "@/lib/api/clientApi";
 import type { Product } from "@/types/product";
 import ProductOverview from "@/components/ProductOverview/ProductOverview";
 import ProductTabs from "@/components/ProductTabs/ProductTabs";
+import Loader from "@/components/Loader/Loader";
 import styles from "./ProductDetails.module.css";
 
 interface ProductDetailsProps {
@@ -134,11 +135,7 @@ export default function ProductDetails({
   };
 
   if (isLoading) {
-    return (
-      <p className={styles.message} role="status">
-        Loading...
-      </p>
-    );
+    return <Loader variant="page" />;
   }
 
   if (error) {

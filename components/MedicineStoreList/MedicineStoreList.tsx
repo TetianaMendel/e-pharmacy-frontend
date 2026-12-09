@@ -5,6 +5,7 @@ import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { getStores } from "@/lib/api/clientApi";
 import { Store } from "@/types/store";
 import StoreCard from "@/components/StoreCard/StoreCard";
+import Loader from "@/components/Loader/Loader";
 import styles from "./MedicineStoreList.module.css";
 
 const STORES_PER_SLIDE = 9;
@@ -105,7 +106,7 @@ export default function MedicineStoreList() {
     };
 
     if (isLoading) {
-        return <p className={styles.message}>Loading...</p>;
+        return <Loader />;
     }
 
     if (error) {

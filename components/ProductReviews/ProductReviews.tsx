@@ -1,6 +1,7 @@
 import type { ProductReviewsResponse } from "@/lib/api/clientApi";
 import ProductReviewCard from "@/components/ProductReviewCard/ProductReviewCard";
 import Pagination from "@/components/Pagination/Pagination";
+import Loader from "@/components/Loader/Loader";
 import styles from "./ProductReviews.module.css";
 
 interface ProductReviewsProps {
@@ -17,11 +18,7 @@ export default function ProductReviews({
   onPageChange,
 }: ProductReviewsProps) {
   if (isLoading && !reviewsData) {
-    return (
-      <p className={styles.message} role="status">
-        Loading reviews...
-      </p>
-    );
+    return <Loader message="Loading reviews..." />;
   }
 
   if (!reviewsData) {
@@ -49,9 +46,7 @@ export default function ProductReviews({
       aria-busy={isLoading}
     >
       {isLoading && (
-        <p className={styles.message} role="status">
-          Loading reviews...
-        </p>
+        <Loader message="Loading reviews..." />
       )}
 
       {error && (
